@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vitrine de energéticos</title>
+  <meta name="description" content="Explore sabores de energéticos, compare linhas clássicas, juice, zero açúcar e importadas, e monte seu pedido rápido para enviar pelo WhatsApp.">
+  <meta name="theme-color" content="#101018">
+  <meta property="og:title" content="Vitrine de energéticos">
+  <meta property="og:description" content="Escolha seus sabores favoritos e monte seu pedido para enviar pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0c12'/%3E%3Cpath d='M36 8 15 36h15l-4 20 23-28H34l2-20z' fill='%237ed321'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Ir para o catálogo</a>
+
+  <nav class="topbar" id="topbar" aria-label="Navegação principal">
+    <div class="w topbar-inner">
+      <a class="marca" href="#topo" data-loja>Sua Loja</a>
+      <div class="topbar-links">
+        <a href="#catalogo">Sabores</a>
+        <a href="#como-pedir">Como pedir</a>
+      </div>
+      <button type="button" class="btn-pedido" id="btn-abrir-topo" aria-haspopup="dialog" aria-controls="drawer-pedido">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+          <path d="M3 6h18"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="btn-pedido-label">Pedido</span>
+        <span class="badge-qtd" data-qtd>0</span>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero" id="topo">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-watermark" id="h-watermark" aria-hidden="true">MANGO LOCO</div>
+
+    <div class="w palco">
+      <div class="palco-copy">
+        <div class="hero-meta">
+          <span class="hero-linha" id="h-linha">Juice</span>
+          <span class="hero-index" id="h-index">01 / 08</span>
+        </div>
+        <h1 id="h-nome">Mango Loco</h1>
+        <p class="hero-desc" id="h-desc">Energético com suco, sabor manga.</p>
+        <ul class="hero-tags" id="h-tags" aria-label="Características do sabor"></ul>
+        <div class="hero-actions">
+          <button type="button" class="btn-hero-add" id="h-add">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span id="h-add-label">Adicionar ao pedido</span>
+          </button>
+          <button type="button" class="btn-hero-detalhes" id="h-detalhes">Detalhes</button>
+          <span class="hero-preco" id="h-preco">Sob consulta</span>
+        </div>
+      </div>
+
+      <div class="palco-media">
+        <button type="button" class="nav-sabor nav-prev" id="btn-prev" aria-label="Sabor anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+
+        <div class="lata-stage">
+          <div class="lata-shadow" aria-hidden="true"></div>
+          <div class="lata" id="h-lata"></div>
+        </div>
+
+        <button type="button" class="nav-sabor nav-next" id="btn-next" aria-label="Próximo sabor">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="w dock-wrap">
+      <nav class="sabores" id="sabores" aria-label="Escolha um sabor"></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="w catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="catalogo-head">
+        <div>
+          <span class="eyebrow">Catálogo</span>
+          <h2 id="titulo-catalogo">Todos os sabores</h2>
+        </div>
+
+        <div class="catalogo-tools">
+          <label class="busca" for="campo-busca">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="campo-busca" placeholder="Buscar sabor..." autocomplete="off">
+            <button type="button" class="busca-limpar" id="btn-limpar-busca" hidden aria-label="Limpar busca">×</button>
+          </label>
+          <select id="campo-ordem" class="ordem" aria-label="Ordenar sabores">
+            <option value="destaque">Destaques</option>
+            <option value="nome">Nome (A–Z)</option>
+            <option value="preco-asc" hidden>Menor preço</option>
+            <option value="preco-desc" hidden>Maior preço</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filtros-row">
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por linha"></div>
+        <span class="resultado-count" id="resultado-count" aria-live="polite"></span>
+      </div>
+
+      <div class="grade" id="grade"></div>
+
+      <div class="estado-vazio" id="estado-vazio" hidden>
+        <p>Nenhum sabor encontrado para esse filtro.</p>
+        <button type="button" class="btn-sec" id="btn-reset-filtros">Mostrar todos os sabores</button>
+      </div>
+    </section>
+
+    <section class="como-pedir" id="como-pedir" aria-labelledby="titulo-como">
+      <div class="w">
+        <div class="como-head">
+          <span class="eyebrow">Simples e rápido</span>
+          <h2 id="titulo-como">Como fazer seu pedido</h2>
+        </div>
+        <ol class="passos">
+          <li>
+            <span class="passo-num">01</span>
+            <h3>Escolha os sabores</h3>
+            <p>Navegue pela vitrine ou filtre por linha — Clássicos, Juice, Zero açúcar e Importados.</p>
+          </li>
+          <li>
+            <span class="passo-num">02</span>
+            <h3>Monte seu pedido</h3>
+            <p>Adicione as latas desejadas, ajuste as quantidades e inclua seu nome ou observação se quiser.</p>
+          </li>
+          <li>
+            <span class="passo-num">03</span>
+            <h3>Envie pelo WhatsApp</h3>
+            <p id="passo-final">Envie a mensagem pronta com todos os itens para confirmar preço, estoque e entrega.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="w rodape-inner">
+      <div class="rodape-loja">
+        <strong class="marca rodape-marca" data-loja>Sua Loja</strong>
+        <div class="rodape-meta" id="rodape-meta"></div>
+      </div>
+      <p class="aviso-cafeina">Contém cafeína. Não recomendado para crianças, gestantes, lactantes e pessoas sensíveis à cafeína.</p>
+    </div>
+  </footer>
+
+  <button type="button" class="barra-flutuante" id="barra-flutuante" hidden aria-haspopup="dialog" aria-controls="drawer-pedido">
+    <span class="barra-info">
+      <strong id="barra-qtd">1 lata</strong>
+      <span id="barra-sub">Toque para revisar</span>
+    </span>
+    <span class="barra-cta">Ver pedido →</span>
+  </button>
+
+  <dialog class="drawer" id="drawer-pedido" aria-labelledby="titulo-drawer">
+    <div class="drawer-inner">
+      <div class="drawer-cab">
+        <div>
+          <h2 id="titulo-drawer">Meu pedido</h2>
+          <p class="drawer-sub" id="drawer-sub">0 latas selecionadas</p>
+        </div>
+        <button type="button" class="btn-icon" id="fechar-pedido" aria-label="Fechar pedido">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="itens"></div>
+
+        <details class="dados-pedido" id="dados-pedido" hidden>
+          <summary>Adicionar nome, entrega ou observação</summary>
+          <div class="campos-pedido">
+            <label for="ped-nome">
+              <span>Seu nome</span>
+              <input type="text" id="ped-nome" placeholder="Ex.: Lucas" maxlength="60">
+            </label>
+            <fieldset class="campo-entrega">
+              <legend>Recebimento</legend>
+              <div class="toggle-entrega">
+                <button type="button" class="opt-entrega" data-entrega="" aria-pressed="true">A combinar</button>
+                <button type="button" class="opt-entrega" data-entrega="Retirada" aria-pressed="false">Retirada</button>
+                <button type="button" class="opt-entrega" data-entrega="Entrega" aria-pressed="false">Entrega</button>
+              </div>
+            </fieldset>
+            <label for="ped-obs">
+              <span>Observação</span>
+              <input type="text" id="ped-obs" placeholder="Ex.: geladas, troco, horário..." maxlength="140">
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <div class="drawer-foot" id="drawer-foot">
+        <div class="drawer-total-row">
+          <span id="total-label">Total</span>
+          <strong id="total-valor"></strong>
+        </div>
+        <div id="acao"></div>
+        <div id="aviso" role="status" aria-live="polite"></div>
+        <button type="button" class="btn-limpar" id="btn-limpar-pedido" hidden>Limpar pedido</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-produto" id="modal-produto" aria-labelledby="mp-nome">
+    <button type="button" class="btn-icon modal-fechar" id="fechar-modal" aria-label="Fechar detalhes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="mp-grid">
+      <div class="mp-media" id="mp-media">
+        <div class="mp-shadow" aria-hidden="true"></div>
+        <img id="mp-img" src="" alt="">
+      </div>
+      <div class="mp-info">
+        <span class="mp-linha" id="mp-linha"></span>
+        <h2 id="mp-nome"></h2>
+        <p class="mp-desc" id="mp-desc"></p>
+        <ul class="mp-tags" id="mp-tags"></ul>
+        <div class="mp-preco" id="mp-preco"></div>
+        <div class="mp-controles">
+          <div class="stepper" role="group" aria-label="Quantidade">
+            <button type="button" id="mp-menos" aria-label="Diminuir quantidade">−</button>
+            <output id="mp-qtd" for="mp-menos mp-mais">1</output>
+            <button type="button" id="mp-mais" aria-label="Aumentar quantidade">+</button>
+          </div>
+          <button type="button" class="btn-mp-add" id="mp-add">Adicionar ao pedido</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="produtos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
